@@ -9,22 +9,31 @@
     <description>This is the binding for Zendure devices.</description>
     <connection>local</connection>
        
-        	<discovery-methods>
-		<discovery-method>
-			<service-type>mdns</service-type>
-			<discovery-parameters>
-				<discovery-parameter>
-					<name>mdnsServiceType</name>
-					<value>_http._tcp.local.</value>
-				</discovery-parameter>
-			</discovery-parameters>
-			<match-properties>
-				<match-property>
-					<name>name</name>
-					<regex>zendure._tcp</regex>
-				</match-property>
-			</match-properties>
-		</discovery-method>
-	</discovery-methods>
+    <discovery-methods>
+        <discovery-method>
+            <service-type>mdns</service-type>
+            <discovery-parameters>
+                <discovery-parameter>
+                    <name>mdnsServiceType</name>
+                    <value>_zendure._tcp.local.</value>
+                </discovery-parameter>
+            </discovery-parameters>
+        </discovery-method>
+        <discovery-method>
+            <service-type>mdns</service-type>
+            <discovery-parameters>
+                <discovery-parameter>
+                    <name>mdnsServiceType</name>
+                    <value>_http._tcp.local.</value>
+                </discovery-parameter>
+            </discovery-parameters>
+            <match-properties>
+                <match-property>
+                    <name>name</name>
+                    <regex>(?i).*ZENDURE.*</regex>
+                </match-property>
+            </match-properties>
+        </discovery-method>
+    </discovery-methods>
  
 </addon:addon>

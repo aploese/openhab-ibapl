@@ -1,6 +1,6 @@
 /*
- * ESH-IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/esh-ibapl/
- * Copyright (C) 2024-2025, Arne Plöse and individual contributors as indicated
+ * OH IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/openhab-ibapl/
+ * Copyright (C) 2024-2026, Arne Plöse and individual contributors as indicated
  * by the @authors tag. See the copyright.txt in the distribution for a
  * full listing of individual contributors.
  *
@@ -92,16 +92,17 @@ import org.openhab.core.types.Command;
 public class SpswBridgeHandler extends BaseBridgeHandler {
 
     public static final Set<ThingTypeUID> SUPPORTED_THING_TYPES_UIDS;
-    
+
     static {
         Set<ThingTypeUID> result = new HashSet<>();
         for (FHZ4JBindingConstants.ThingTypes type : FHZ4JBindingConstants.ThingTypes.values()) {
             if (type.isBridge == false) {
                 result.add(type.thingTypeUID);
-            } 
+            }
         }
         SUPPORTED_THING_TYPES_UIDS = Collections.unmodifiableSet(result);
     }
+
     private class Listener implements CulMessageListener {
 
         float lastSignalStrength = Float.NaN;

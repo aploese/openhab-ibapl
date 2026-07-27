@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
-		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 
-	<modelVersion>4.0.0</modelVersion>
+    <modelVersion>4.0.0</modelVersion>
 
-<parent>
-	<groupId>de.ibapl.esh</groupId>
-	<artifactId>ibapl-esh</artifactId>
-	<version>1.0.0-SNAPSHOT</version>
-</parent>
-	<artifactId>setup-karaf-esh</artifactId>
+    <parent>
+        <groupId>de.ibapl.esh</groupId>
+        <artifactId>ibapl-esh</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>setup-karaf-esh</artifactId>
 
-	<name>Setup Karaf And ESH</name>
-	<packaging>pom</packaging>
+    <name>Setup Karaf And ESH</name>
+    <packaging>pom</packaging>
 
-<build>
-		<plugins>
-<plugin>
+    <build>
+        <plugins>
+            <plugin>
                 <groupId>org.apache.karaf.tooling</groupId>
                 <artifactId>karaf-maven-plugin</artifactId>
                 <executions>
@@ -39,11 +39,11 @@
                         </configuration>
                     </execution>
                 </executions>
-</plugin>
+            </plugin>
 	
-		</plugins>
-	</build>
+        </plugins>
+    </build>
 
-	<dependencies>
-	</dependencies>
+    <dependencies>
+    </dependencies>
 </project>

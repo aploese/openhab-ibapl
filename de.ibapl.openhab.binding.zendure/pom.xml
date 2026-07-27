@@ -1,21 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-  <modelVersion>4.0.0</modelVersion>
+    <modelVersion>4.0.0</modelVersion>
 
     <parent>
         <groupId>de.ibapl.openhab</groupId>
         <artifactId>ibapl-oh</artifactId>
-        <version>5.0.0.0-SNAPSHOT</version>
+        <version>5.1.0.0-SNAPSHOT</version>
         <relativePath>..</relativePath>
     </parent>
     <groupId>de.ibapl.openhab.binding</groupId>
 
-  <artifactId>de.ibapl.openhab.binding.zendure</artifactId>
+    <artifactId>de.ibapl.openhab.binding.zendure</artifactId>
 
-  <name>OH IbAPl Add-ons :: Binding :: Zendure Binding</name>
-
+    <name>OH IbAPl Add-ons :: Binding :: Zendure Binding</name>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+                <configuration>
+                    <compilerArgs>
+                        <arg>-Xlint</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
     <dependencies>
         <dependency>
             <groupId>com.google.code.gson</groupId>
@@ -27,7 +40,15 @@
         </dependency>
         <dependency>
             <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.service.component</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.osgi</groupId>
             <artifactId>org.osgi.service.component.annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.osgi</groupId>
+            <artifactId>org.osgi.service.cm</artifactId>
         </dependency>
         
         <!-- compile OH bom begin -->
@@ -44,6 +65,19 @@
             
         <!-- compile OH no bom begin -->
         <dependency>
+            <groupId>org.eclipse.jdt</groupId>
+            <artifactId>org.eclipse.jdt.annotation</artifactId>
+        </dependency>
+        <!--dependency>
+            <groupId>org.eclipse.jetty</groupId>
+            <artifactId>jetty-client</artifactId>
+        </dependency-->
+        <dependency>
+            <groupId>org.jmdns</groupId>
+            <artifactId>jmdns</artifactId>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
             <groupId>org.openhab.core.bundles</groupId>
             <artifactId>org.openhab.core.thing</artifactId>
         </dependency>
@@ -54,6 +88,10 @@
         <dependency>
             <groupId>org.openhab.core.bundles</groupId>
             <artifactId>org.openhab.core.config.discovery</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.openhab.core.bundles</groupId>
+            <artifactId>org.openhab.core.config.discovery.mdns</artifactId>
         </dependency>
         <dependency>
             <groupId>org.openhab.core.bundles</groupId>

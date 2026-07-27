@@ -1,6 +1,6 @@
 /*
- * ESH-IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/esh-ibapl/
- * Copyright (C) 2025, Arne Plöse and individual contributors as indicated
+ * OH IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/openhab-ibapl/
+ * Copyright (C) 2025-2026, Arne Plöse and individual contributors as indicated
  * by the @authors tag. See the copyright.txt in the distribution for a
  * full listing of individual contributors.
  *
@@ -21,18 +21,20 @@
  */
 package de.ibapl.openhab.binding.zendure.internal;
 
-import static de.ibapl.openhab.binding.zendure.internal.ZendureBindingConstants.ThingTypes.SOLAR_FLOW_800_PRO;
+import de.ibapl.openhab.binding.zendure.internal.ZendureBindingConstants.ThingType;
 import de.ibapl.openhab.binding.zendure.internal.handler.GenericZendureDeviceHandler;
+import de.ibapl.openhab.binding.zendure.internal.provider.ZendureTranslationProvider;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.openhab.core.thing.Bridge;
-
 import org.openhab.core.thing.Thing;
 import org.openhab.core.thing.ThingTypeUID;
 import org.openhab.core.thing.binding.BaseThingHandlerFactory;
 import org.openhab.core.thing.binding.ThingHandler;
 import org.openhab.core.thing.binding.ThingHandlerFactory;
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 /**
  * The {@link ZendureHandlerFactory} is responsible for creating things and
@@ -40,19 +42,29 @@ import org.osgi.service.component.annotations.Component;
  *
  * @author Arne Plöse - Initial contribution
  */
-@Component(configurationPid = "binding.zendure", service = ThingHandlerFactory.class)
+@Component(configurationPid = "binding." + ZendureBindingConstants.BINDING_ID, service = ThingHandlerFactory.class)
 public class ZendureHandlerFactory extends BaseThingHandlerFactory {
 
     private final static Logger LOG = Logger.getLogger(ZendureHandlerFactory.class.getName());
+//TODO use???    private HttpClientFactory httpClientFactory;
+    private ZendureTranslationProvider translationProvider;
+
+    @Activate
+    public ZendureHandlerFactory(/*@Reference HttpClientFactory httpClientFactory,*/
+            @Reference ZendureTranslationProvider translationProvider) {
+        this.translationProvider = translationProvider;
+        //TODO USE this??
+        //    this.httpClientFactory = httpClientFactory;
+    }
 
     @Override
     public boolean supportsThingType(ThingTypeUID thingTypeUID) {
-        return ZendureBindingConstants.ThingTypes.supportsThingType(thingTypeUID);
+        return ThingType.supportsThingType(thingTypeUID);
     }
 
     @Override
     protected ThingHandler createHandler(Thing thing) {
-        final ZendureBindingConstants.ThingTypes thingType = ZendureBindingConstants.ThingTypes.find(thing.getThingTypeUID());
+        final ThingType thingType = ThingType.find(thing.getThingTypeUID());
         LOG.log(Level.FINER, "Create Thing Handler for {0}", thingType);
         switch (thingType) {
             case SOLAR_FLOW_800 -> {
@@ -61,10 +73,13 @@ public class ZendureHandlerFactory extends BaseThingHandlerFactory {
             case SOLAR_FLOW_800_PRO -> {
                 return new GenericZendureDeviceHandler((Bridge) thing, thingType);
             }
+            case SOLAR_FLOW_1600AC_PLUS -> {
+                return new GenericZendureDeviceHandler((Bridge) thing, thingType);
+            }
             default -> {
                 LOG.log(Level.SEVERE, "Implement Me! Zendure Handler");
                 throw new RuntimeException("Implement Me!");
+            }
         }
     }
-}
 }

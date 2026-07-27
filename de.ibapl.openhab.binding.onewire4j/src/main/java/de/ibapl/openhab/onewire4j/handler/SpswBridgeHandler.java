@@ -1,6 +1,6 @@
 /*
- * ESH-IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/esh-ibapl/
- * Copyright (C) 2024-2025, Arne Plöse and individual contributors as indicated
+ * OH IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/openhab-ibapl/
+ * Copyright (C) 2024-2026, Arne Plöse and individual contributors as indicated
  * by the @authors tag. See the copyright.txt in the distribution for a
  * full listing of individual contributors.
  *
@@ -67,13 +67,13 @@ public class SpswBridgeHandler extends BaseBridgeHandler {
     private final List<SerialPortSocketFactory> serialPortSocketFactories;
 
     public static final Set<ThingTypeUID> SUPPORTED_THING_TYPES_UIDS;
-    
+
     static {
         Set<ThingTypeUID> result = new HashSet<>();
         for (OneWire4JBindingConstants.ThingTypes type : OneWire4JBindingConstants.ThingTypes.values()) {
             if (type.isBridge == false) {
                 result.add(type.thingTypeUID);
-            } 
+            }
         }
         SUPPORTED_THING_TYPES_UIDS = Collections.unmodifiableSet(result);
     }
@@ -152,45 +152,59 @@ public class SpswBridgeHandler extends BaseBridgeHandler {
 
         refreshJob = scheduler.scheduleWithFixedDelay(this::scheduledAquireData, 0, refreshRate.intValue(), TimeUnit.SECONDS);
 
-        updateStatus(ThingStatus.ONLINE);
         LOGGER.info("Onewire adapter ONLINE");
     }
 
     public void scheduledAquireData() {
-        final boolean parasitePowerNeeded = true;
         try {
-            TemperatureContainer.sendDoConvertRequestToAll(oneWireAdapter, parasitePowerNeeded);
-        } catch (IOException e) {
-            LOGGER.log(Level.WARNING, "Could not request parasite power needed", e);
-        }
-
-        for (Thing thing : getThing().getThings()) {
-            if (ThingStatusDetail.DISABLED.equals(thing.getStatusInfo().getStatusDetail())) {
-                continue; //just skip this thing
-            }
-            final ThingHandler thingHandler = thing.getHandler();
-            //In case of an error try 3 times to readout the device
-            for (int i = 0; i < 3; i++) {
+            final boolean parasitePowerNeeded = true;
+            try {
+                TemperatureContainer.sendDoConvertRequestToAll(oneWireAdapter, parasitePowerNeeded);
+            } catch (IOException e) {
+                LOGGER.log(Level.WARNING, "Could not request parasite power needed", e);
+            } catch (RuntimeException e) {
+                LOGGER.log(Level.SEVERE, "Could not request parasite power needed due to RuntimeException", e);
                 try {
-                    if (thingHandler instanceof TemperatureHandler temperatureHandler) {
-                        temperatureHandler.readDevice(oneWireAdapter);
-                        break;
-                    } else if (thingHandler instanceof HumidityHandler humidityHandler) {
-                        humidityHandler.readDevice(oneWireAdapter);
-                        break;
-                    }
-                } catch (IOException ioe) {
-                    handleIOException(ioe);
-                } catch (Throwable t) {
-                    if (i < 2) {
-                        logExplainRead.explainRead(t);
-                        LOGGER.log(Level.WARNING, "Could not read Device in round(max 3): " + i, t);
-                    } else {
-                        logExplainRead.explainRead(t);
-                        LOGGER.log(Level.WARNING, "Could not read Device, max(3) tries reached!", t);
+                    TemperatureContainer.sendDoConvertRequestToAll(oneWireAdapter, parasitePowerNeeded);
+                } catch (Exception ex) {
+                    updateStatus(ThingStatus.OFFLINE);
+                    LOGGER.log(Level.SEVERE, "Could not request parasite power needed RuntimeException -> exception - giving up for now!", e);
+                }
+            }
+
+            for (Thing t : getThing().getThings()) {
+                if (ThingStatusDetail.DISABLED.equals(t.getStatusInfo().getStatusDetail())) {
+                    continue; //just skip this thing
+                }
+                final ThingHandler thingHandler = t.getHandler();
+                //In case of an error try 3 times to readout the device
+                for (int i = 0; i < 3; i++) {
+                    try {
+                        if (thingHandler instanceof TemperatureHandler temperatureHandler) {
+                            temperatureHandler.readDevice(oneWireAdapter);
+                            break;
+                        } else if (thingHandler instanceof HumidityHandler humidityHandler) {
+                            humidityHandler.readDevice(oneWireAdapter);
+                            break;
+                        }
+                    } catch (IOException ioe) {
+                        handleIOException(ioe);
+                    } catch (Throwable throwable) {
+                        if (i < 2) {
+                            logExplainRead.explainRead(throwable);
+                            LOGGER.log(Level.WARNING, "Could not read Device in round(max 3): " + i, t);
+                        } else {
+                            logExplainRead.explainRead(throwable);
+                            LOGGER.log(Level.WARNING, "Could not read Device, max(3) tries reached!", t);
+                        }
                     }
                 }
             }
+            updateStatus(ThingStatus.ONLINE);
+        } catch (Throwable t) {
+            // something serious happend for this bridge
+            updateStatus(ThingStatus.OFFLINE);
+            LOGGER.log(Level.SEVERE, "Throwable in scheduledAquireData!", t);
         }
     }
 

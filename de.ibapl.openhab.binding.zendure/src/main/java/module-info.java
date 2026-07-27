@@ -1,6 +1,6 @@
 /*
- * ESH-IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/esh-ibapl/
- * Copyright (C) 2025, Arne Plöse and individual contributors as indicated
+ * OH IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/openhab-ibapl/
+ * Copyright (C) 2025-2026, Arne Plöse and individual contributors as indicated
  * by the @authors tag. See the copyright.txt in the distribution for a
  * full listing of individual contributors.
  *
@@ -22,16 +22,26 @@
 module de.ibapl.opnhab.bindings.zendure {
     requires java.logging;
 
+    requires javax.jmdns;
+    
+    requires org.eclipse.jdt.annotation;
+    
+    requires com.google.gson;
+
     requires osgi.core;
+
+    requires org.osgi.service.component;
     requires org.osgi.service.component.annotations;
+    requires org.osgi.service.cm;
 
     requires org.openhab.core;
     requires org.openhab.core.config.core;
     requires org.openhab.core.config.discovery;
+    requires org.openhab.core.config.discovery.mdns;
 
     requires org.openhab.core.io.console;
     requires org.openhab.core.io.net;
-    requires com.google.gson;
+    
     
     requires org.openhab.core.thing;
 

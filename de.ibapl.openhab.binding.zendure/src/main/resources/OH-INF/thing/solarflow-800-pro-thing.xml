@@ -4,64 +4,91 @@
                           xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
                           xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
 	
+    <channel-group-type id="Device_SolarFlow_800_Pro">
+        <label>@text/channel-group-type.Device_SolarFlow_800.label</label>
+        <channels>
+            <channel id="FaultLevel" typeId="Device_FaultLevel" />
+            <channel id="IsError" typeId="Device_IsError" />
+            <channel id="Temperature" typeId="Temperature" >
+                <label>@text/channel.Device#Temperature.label</label>
+                <description>@text/channel.Device#Temperature.description</description>
+            </channel>
+            <channel id="LampSwitch" typeId="Switch_On_Off" >
+                <label>@text/channel.Device#LampSwitch.label</label>
+                <description>@text/channel.Device#LampSwitch.description</description>
+            </channel>
+            <channel id="SmartMode" typeId="Switch_On_Off" >
+                <label>@text/channel.Device#SmartMode.label</label>
+                <description>@text/channel.Device#SmartMode.description</description>
+            </channel>
+            <channel id="FanMode" typeId="On_Off">
+                <label>@text/channel.Device#DeviceFanMode.label</label>
+                <description>@text/channel.Device#DeviceFanMode.description</description>
+            </channel>
+            <channel id="FanSpeed" typeId="Speed_in_rpm">
+                <label>@text/channel.Device#DeviceFanSpeed.label</label>
+                <description>@text/channel.Device#DeviceFanSpeed.description</description>
+            </channel>
+            <channel id="RSSI" typeId="Device_RSSI"/>
+        </channels>
+    </channel-group-type>
+
     <bridge-type id="solarflow-800-pro">
         <label>@text/thing-type.zendure.solarflow-800-pro.label</label>
         <description>@text/thing-type.zendure.solarflow-800-pro.description</description>
         
        
-        <channels>
+        <channel-groups>
+            <channel-group id="PV" typeId="PV_4_Panels"/>
+            <channel-group id="BatteryPack" typeId="BatteryPack" />
+            <channel-group id="Inverter_Mains" typeId="Inverter_Mains" />
+            <channel-group id="Inverter_OffGrid" typeId="Inverter_OffGrid" />
+            <channel-group id="Device" typeId="Device_SolarFlow_800_Pro" />
+        </channel-groups>
 
-            <!-- PV related channels -->
-            <channel id="PvPower" typeId="PvPower" />  
-            <channel id="PvPowerPanel_1" typeId="PvPowerPanel_1" />
-            <channel id="PvPowerPanel_2" typeId="PvPowerPanel_2" />
-            <channel id="PvPowerPanel_3" typeId="PvPowerPanel_3" />
-            <channel id="PvPowerPanel_4" typeId="PvPowerPanel_4" />
-            
-            <!--Inverter related channels -->
-            <channel id="InverterPower" typeId="InverterPower" />
-            <channel id="InverterDesiredPower" typeId="InverterDesiredPower" />
-            <channel id="InverterOffGridPower" typeId="InverterOffGridPower" />
-            <channel id="InverterOffGridMode" typeId="InverterOffGridMode" />
+                
+        <properties>
+            <!-- set if discovered by mDNS --> 
+            <property name="Zendure">Unknown</property>
+        </properties>
 
-            <!--Batterie pack related channels -->
-            <channel id="BatteryPackHeating" typeId="BatteryPackHeating" />
-            <channel id="BatteryPackPower" typeId="BatteryPackPower" />
-            <channel id="BatteryPackCapacity" typeId="BatteryPackCapacity" />
-            <channel id="NumberOfBatteriesInPack" typeId="NumberOfBatteriesInPack" />
-            <channel id="BatteryPackStateOfCharge" typeId="BatteryPackStateOfCharge" />
-            <channel id="BatteryPackChargeLevelMax" typeId="BatteryPackChargeLevelMax" />
-            <channel id="BatteryPackDischargeLevelMin" typeId="BatteryPackDischargeLevelMin" />
-            
-            <channel id="BatteryPackRemainingDischargeTime" typeId="BatteryPackRemainingDischargeTime" />
-            <channel id="DeviceTemperature" typeId="DeviceTemperature" />
-            <channel id="GridStandard" typeId="GridStandard" />
-            <channel id="DeviceLampSwitch" typeId="DeviceLampSwitch" />
-            <channel id="DeviceFanMode" typeId="DeviceFanMode" />
-            <channel id="DeviceFanSpeed" typeId="DeviceFanSpeed" />
-            <channel id="SmartMode" typeId="SmartMode" />
-            <channel id="RSSI" typeId="RSSI" />
-            <channel id="InverterMaxPowerLimitIn" typeId="InverterMaxPowerLimitIn" />
-            <channel id="InverterMaxPowerLimitOut" typeId="InverterMaxPowerLimitOut" />
-            <channel id="GridReverseFlowMode" typeId="GridReverseFlowMode" />
-            <channel id="DeviceState" typeId="DeviceState" />
-
-        </channels>
+        <representation-property>serialNumber</representation-property>
 
         <config-description>
-            <parameter name="url" type="text" required="true">
-                <label>URL</label>
-                <description>URL of the Zendure json api (e.g. http://solarflow-800-pro)</description>
-                <default>http://solarflow-800-pro</default>
+            <parameter name="deviceIp" type="text" required="true">
+                <label>Device IP Address</label>
+                <description>IP Address of the Zendure json api (e.g. solarflow-800-pro)</description>
+                <default>solarflow-800-pro</default>
             </parameter>
-            <parameter name="refreshInterval" type="integer" min="1">
+            <parameter name="serialNumber" type="text" required="true">
+                <label>Serial number</label>
+                <description>The serial number of the device</description>
+            </parameter>
+            <parameter name="refreshInterval" type="integer" min="1" required="true">
                 <label>Refresh Interval</label>
                 <description>States how often a refresh shall occur (in s).</description>
-                <default>1</default>
+                <default>10</default>
+            </parameter>
+            <parameter name="port" type="integer" required="true" >
+                <label>Port</label>
+                <description>The Port to use default is 80 (http).</description>
+                <default>80</default>
+                <advanced>true</advanced>
+            </parameter>
+            <parameter name="jsonReadPropertyPath" type="text" required="true">
+                <label>Read property path (JSON).</label>
+                <description>The path to get the property values.</description>
+                <default>/properties/report</default>
+                <advanced>true</advanced>
+            </parameter>
+            <parameter name="jsonWriteProperyPath" type="text" required="true">
+                <label>Write property path (JSON).</label>
+                <description>The path to set the property values.</description>
+                <default>/properties/write</default>
+                <advanced>true</advanced>
             </parameter>
         </config-description>
         
-
     </bridge-type>
  
 </thing:thing-descriptions>

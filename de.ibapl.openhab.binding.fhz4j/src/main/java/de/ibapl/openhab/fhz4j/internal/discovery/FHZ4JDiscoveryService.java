@@ -1,6 +1,6 @@
 /*
- * ESH-IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/esh-ibapl/
- * Copyright (C) 2024-2025, Arne Plöse and individual contributors as indicated
+ * OH IBAPL  - OpenHAB bindings for various IB APL drivers, https://github.com/aploese/openhab-ibapl/
+ * Copyright (C) 2024-2026, Arne Plöse and individual contributors as indicated
  * by the @authors tag. See the copyright.txt in the distribution for a
  * full listing of individual contributors.
  *
@@ -93,7 +93,7 @@ public class FHZ4JDiscoveryService extends AbstractDiscoveryService implements C
                 .withThingType(thingTypeUID)
                 .withProperty("housecode", housecode)
                 .withBridge(bridgeUID)
-                .withRepresentationProperty(Short.toString(housecode))
+                .withRepresentationProperty("housecode")
                 .withLabel("HMS 100 TF " + housecode).build();
 
         thingDiscovered(discoveryResult);
@@ -125,7 +125,7 @@ public class FHZ4JDiscoveryService extends AbstractDiscoveryService implements C
                 .withThingType(thingTypeUID)
                 .withProperty("deviceId", deviceId)
                 .withBridge(bridgeUID)
-                .withRepresentationProperty(hexDeviceId)
+                .withRepresentationProperty("deviceId")
                 .withLabel("EvoHome Radiator 0x" + hexDeviceId)
                 .build();
 
@@ -136,7 +136,7 @@ public class FHZ4JDiscoveryService extends AbstractDiscoveryService implements C
         final String hexDeviceId = String.format("%06x", deviceId);
         final ThingUID bridgeUID = spswBridgeHandler.getThing().getUID();
         final ThingTypeUID thingTypeUID = FHZ4JBindingConstants.ThingTypes.SINGLE_ZONE_THERMOSTAT_EVO_HOME.thingTypeUID;
-        final ThingUID thingUID = getThingUID(hexDeviceId, bridgeUID,thingTypeUID);
+        final ThingUID thingUID = getThingUID(hexDeviceId, bridgeUID, thingTypeUID);
 
         DiscoveryResult discoveryResult = DiscoveryResultBuilder.create(thingUID)
                 .withThingType(thingTypeUID)
@@ -153,13 +153,13 @@ public class FHZ4JDiscoveryService extends AbstractDiscoveryService implements C
         final String hexDeviceId = String.format("%06x", deviceId);
         final ThingUID bridgeUID = spswBridgeHandler.getThing().getUID();
         final ThingTypeUID thingTypeUID = FHZ4JBindingConstants.ThingTypes.MULTI_ZONE_CONTROLLER_EVO_HOME.thingTypeUID;
-        final ThingUID thingUID = getThingUID(hexDeviceId, bridgeUID,thingTypeUID);
+        final ThingUID thingUID = getThingUID(hexDeviceId, bridgeUID, thingTypeUID);
 
         DiscoveryResult discoveryResult = DiscoveryResultBuilder.create(thingUID)
                 .withThingType(thingTypeUID)
                 .withProperty("deviceId", deviceId)
                 .withBridge(bridgeUID)
-                .withRepresentationProperty(hexDeviceId)
+                .withRepresentationProperty("deviceId")
                 .withLabel("EvoHome Multi Zone Controller 0x" + hexDeviceId)
                 .build();
 
@@ -170,7 +170,7 @@ public class FHZ4JDiscoveryService extends AbstractDiscoveryService implements C
         final ThingUID bridgeUID = spswBridgeHandler.getThing().getUID();
         final String deviceIdStr = Short.toString(housecode);
         final ThingTypeUID thingTypeUID = FHZ4JBindingConstants.ThingTypes.RADIATOR_FHT80B.thingTypeUID;
-        final ThingUID thingUID = getThingUID(deviceIdStr, bridgeUID,thingTypeUID);
+        final ThingUID thingUID = getThingUID(deviceIdStr, bridgeUID, thingTypeUID);
 
         DiscoveryResult discoveryResult = DiscoveryResultBuilder.create(thingUID)
                 .withThingType(thingTypeUID)
@@ -188,7 +188,7 @@ public class FHZ4JDiscoveryService extends AbstractDiscoveryService implements C
         final ThingUID bridgeUID = spswBridgeHandler.getThing().getUID();
         final String deviceIdStr = hexAdress;
         final ThingTypeUID thingTypeUID = FHZ4JBindingConstants.ThingTypes.FHT80_TF.thingTypeUID;
-        final ThingUID thingUID = getThingUID(deviceIdStr, bridgeUID,thingTypeUID);
+        final ThingUID thingUID = getThingUID(deviceIdStr, bridgeUID, thingTypeUID);
 
         DiscoveryResult discoveryResult = DiscoveryResultBuilder.create(thingUID)
                 .withThingType(thingTypeUID)
@@ -208,10 +208,9 @@ public class FHZ4JDiscoveryService extends AbstractDiscoveryService implements C
     @Override
     public void emDataParsed(EmMessage emMsg) {
         switch (emMsg.emDeviceType) {
-            case EM_1000_EM:
+            case EM_1000_EM ->
                 addEm1000EmDevice(emMsg.address);
-                break;
-            default:
+            default ->
                 throw new RuntimeException("EM 1000 TYpe " + emMsg.emDeviceType + " not implemented yet");
         }
     }
@@ -247,10 +246,9 @@ public class FHZ4JDiscoveryService extends AbstractDiscoveryService implements C
     @Override
     public void hmsDataParsed(HmsMessage hmsMsg) {
         switch (hmsMsg.hmsDeviceType) {
-            case HMS_100_TF:
+            case HMS_100_TF ->
                 addHms100TfDevice(hmsMsg.housecode);
-                break;
-            default:
+            default ->
                 throw new RuntimeException("HMS TYpe " + hmsMsg.hmsDeviceType + " not implemented yet");
         }
     }

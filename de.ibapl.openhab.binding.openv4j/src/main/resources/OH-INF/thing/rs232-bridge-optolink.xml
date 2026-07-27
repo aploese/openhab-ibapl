@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <thing:thing-descriptions bindingId="openv4j"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
-	xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
+                          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                          xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
+                          xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
 
-	<bridge-type id="rs232-bridge-optolink">
-		<label>Optolink RS 232 Bridge</label>
-		<description>The RS 232 bridge represents a single Optolink connected via RS232</description>
+    <bridge-type id="rs232-bridge-optolink">
+        <label>Optolink RS 232 Bridge</label>
+        <description>The RS 232 bridge represents a single Optolink connected via RS232</description>
 
-		<config-description-ref uri="bridge-type:rs-232-optolink"/>
-	</bridge-type>
+        <config-description-ref uri="bridge-type:rs-232-optolink"/>
+    </bridge-type>
 
 </thing:thing-descriptions>

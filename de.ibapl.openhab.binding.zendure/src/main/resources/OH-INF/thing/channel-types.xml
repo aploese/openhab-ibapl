@@ -3,222 +3,353 @@
                           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                           xmlns:thing="https://openhab.org/schemas/thing-description/v1.0.0"
                           xsi:schemaLocation="https://openhab.org/schemas/thing-description/v1.0.0 https://openhab.org/schemas/thing-description-1.0.0.xsd">
-	
-    <!-- PV related channels -->
-    <channel-type id="PvPower">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.PvPower.label</label>
-        <description>@text/channel.PvPower.description</description>
-        <state readOnly="true" pattern="%f W"/>
-    </channel-type>  
-    <channel-type id="PvPowerPanel_1">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.PvPowerPanel_1.label</label>
-        <description>@text/channel.PvPowerPanel_1.description</description>
-        <state readOnly="true" pattern="%f W"/>
-    </channel-type>  
-    <channel-type id="PvPowerPanel_2">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.PvPowerPanel_2.label</label>
-        <description>@text/channel.PvPowerPanel_2.description</description>
-        <state readOnly="true" pattern="%f W"/>
-    </channel-type>  
-    <channel-type id="PvPowerPanel_3">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.PvPowerPanel_3.label</label>
-        <description>@text/channel.PvPowerPanel_3.description</description>
-        <state readOnly="true" pattern="%f W"/>
-    </channel-type>  
-    <channel-type id="PvPowerPanel_4">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.PvPowerPanel_4.label</label>
-        <description>@text/channel.PvPowerPanel_4.description</description>
-        <state readOnly="true" pattern="%f W"/>
-    </channel-type>  
-            
-    <!--Inverter related channels -->
-    <channel-type id="InverterPower">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.InverterPower.label</label>
-        <description>@text/channel.InverterPower.description</description>
-        <state readOnly="true" pattern="%f W"/>
-    </channel-type>  
-    <channel-type id="InverterDesiredPower">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.InverterDesiredPower.label</label>
-        <description>@text/channel.InverterDesiredPower.description</description>
-        <state pattern="%f W"/>
-    </channel-type>  
-    <channel-type id="InverterOffGridPower">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.InverterOffGridPower.label</label>
-        <description>@text/channel.InverterOffGridPower.label</description>
-        <state readOnly="true" pattern="%f W"/>
-    </channel-type>
-    <channel-type id="InverterOffGridMode">
+
+    <channel-type id="Level_in_perCent">
         <item-type>Number</item-type>
-        <label>@text/channel.InverterOffGridMode.label</label>
-        <description>@text/channel.InverterOffGridMode.description</description>
-        <state>
-            <options>
-                <option value="1034">  1034:PV___;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC _______;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1035">  1035:PV-->;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC _______;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1281">  1281:PV-->;BP___,cal,bypass,flow&lt;--;DC BP____;AC UG conn;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1288">  1288:PV___;BP___,cal,bypass,flow&lt;--;DC BP&lt;--;AC UG conn;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1290">  1290:PV___;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC UG conn;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1291">  1291:PV-->;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC UG conn;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1292">  1292:PV___;BP--&gt;,cal,bypass,flow&lt;--;DC BP&lt;--;AC UG conn;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1301">  1301:PV-->;BP--&gt;,cal,bypass,flow&lt;--;DC BP--&gt;;AC UG conn;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1546">  1546:PV___;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC  charge;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="1547">  1547:PV-->;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC  charge;UG conn;SOC  |&gt;&lt;|;Err _</option>
-                <option value="5121">  5121:PV-->;BP___,cal,bypass,flow&lt;--;DC BP____;AC _______;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5128">  5128:PV___;BP___,cal,bypass,flow&lt;--;DC BP&lt;--;AC _______;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5130">  5130:PV___;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC _______;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5131">  5131:PV-->;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC _______;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5132">  5132:PV___;BP--&gt;,cal,bypass,flow&lt;--;DC BP&lt;--;AC _______;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5141">  5141:PV-->;BP--&gt;,cal,bypass,flow&lt;--;DC BP--&gt;;AC _______;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5377">  5377:PV-->;BP___,cal,bypass,flow&lt;--;DC BP____;AC UG conn;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5386">  5386:PV___;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC UG conn;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5388">  5388:PV___;BP--&gt;,cal,bypass,flow&lt;--;DC BP&lt;--;AC UG conn;UG conn;SOC  |&lt;&lt;;Err _</option>
-                <option value="5397">  5397:PV-->;BP--&gt;,cal,bypass,flow&lt;--;DC BP--&gt;;AC UG conn;UG conn;SOC  |&lt;&lt;;Err _</option>
-            </options>
-        </state>
+        <label>Level_in_perCent.label</label>
+        <state readOnly="true" step="1" min="0" max="100" pattern="%f %" />
     </channel-type>
 
-    <!--Batterie pack related channels -->
-    <channel-type id="BatteryPackHeating">
+    <channel-type id="On_Off">
         <item-type>Switch</item-type>
-        <label>@text/channel.BatteryPackHeating.label</label>
-        <description>@text/channel.BatteryPackHeating.description</description>
+        <label>On_Off.label</label>
         <state readOnly="true" />
     </channel-type>
-    <channel-type id="BatteryPackPower">
+
+    <channel-type id="Switch_On_Off">
+        <item-type>Switch</item-type>
+        <label>Switch_On_Off.label</label>
+        <state readOnly="false" />
+    </channel-type>
+
+    <channel-type id="Power_in_W">
         <item-type>Number:Power</item-type>
-        <label>@text/channel.BatteryPackPower.label</label>
-        <description>@text/channel.BatteryPackPower.description</description>
-        <state readOnly="true" pattern="%f W"/>
-    </channel-type>  
-    <channel-type id="BatteryPackCapacity">
+        <!--unit>W</unit-->
+        <label>Power_in_W.label</label>
+        <state readOnly="true" pattern="%f %unit%"/>
+    </channel-type>
+
+    <channel-type id="Energy_in_kWh">
         <item-type>Number:Energy</item-type>
-        <label>@text/channel.BatteryPackCapacity.label</label>
-        <description>@text/channel.BatteryPackCapacity.description</description>
+        <!--unit>kWh</unit-->
+        <label>Energy_in_kWh.label</label>
+        <state readOnly="true" pattern="%f %unit%"/>
+    </channel-type>
+
+    <channel-type id="NumberOf">
+        <item-type>Number</item-type>
+        <label>NumberOf.label</label>
         <state readOnly="true" />
     </channel-type>
-    <channel-type id="NumberOfBatteriesInPack">
+
+    <channel-type id="RemainingTime_in_min">
         <item-type>Number</item-type>
-        <label>@text/channel.NumberOfBatteriesInPack.label</label>
-        <description>@text/channel.NumberOfBatteriesInPack.description</description>
-        <state readOnly="true" />
+        <label>RemainingTime.label</label>
     </channel-type>
-    <channel-type id="BatteryPackStateOfCharge">
+
+    <channel-type id="Speed_in_rpm">
         <item-type>Number</item-type>
-        <label>@text/channel.BatteryPackStateOfCharge.label</label>
-        <description>@text/channel.BatteryPackStateOfCharge.description</description>
-        <state readOnly="true" pattern="%f %" />
-    </channel-type>
-    <channel-type id="BatteryPackChargeLevelMax">
-        <item-type>Number</item-type>
-        <label>@text/channel.BatteryPackChargeLevelMax.label</label>
-        <description>@text/channel.BatteryPackChargeLevelMax.description</description>
-        <state min="50" max="100" step="1" pattern="%f %" />
-    </channel-type>
-    <channel-type id="BatteryPackDischargeLevelMin">
-        <item-type>Number</item-type>
-        <label>@text/channel.BatteryPackDischargeLevelMin.label</label>
-        <description>@text/channel.BatteryPackDischargeLevelMin.description</description>
-        <state min="10" max="50" step="1" pattern="%f %" />
-    </channel-type>
-    <channel-type id="DeviceState">
-        <item-type>Number</item-type>
-        <label>@text/channel.DeviceState.label</label>
-        <description>@text/channel.DeviceState.description</description>
-        <state readOnly="true" pattern="%s " >
-            <options>
-                <option value="0">Nothing set</option>
-                <option value="1292">  1292:PV___;BP--&gt;,cal,bypass,flow&lt;--;DC BP&lt;--;AC UG conn;UG conn;SOC  |&gt;&lt;| ;Err _</option>
-                <option value="5120">  5120:PV___;BP___,cal,bypass,flow&lt;--;DC BP____;AC _______;UG conn;SOC -|&lt;&lt;  ;Err _</option>
-                <option value="5121">  5121:PV-->;BP___,cal,bypass,flow&lt;--;DC BP____;AC _______;UG conn;SOC -|&lt;&lt;  ;Err _</option>
-                <option value="5130">  5130:PV___;BP&lt;--,cal,bypass,flow&lt;--;DC BP&lt;--;AC _______;UG conn;SOC -|&lt;&lt;  ;Err _</option>
-            </options>
-        </state>
-    </channel-type>
-    <channel-type id="BatteryPackRemainingDischargeTime">
-        <item-type>Number</item-type>
-        <label>@text/channel.BatteryPackRemainingDischargeTime.label</label>
-        <description>@text/channel.BatteryPackRemainingDischargeTime.description</description>
-        <state readOnly="true" pattern="%f min"/>
-    </channel-type>
-    <channel-type id="DeviceTemperature">
-        <item-type>Number:Temperature</item-type>
-        <label>@text/channel.DeviceTemperature.label</label>
-        <description>@text/channel.DeviceTemperature.description</description>
-        <state readOnly="true" />
-    </channel-type>
-    <channel-type id="GridStandard">
-        <item-type>Number</item-type>
-        <label>@text/channel.GridStandard.label</label>
-        <description>@text/channel.GridStandard.description</description>
-        <state>
-            <options>
-                <option value="0">@text/channel.GridStandard.GERMANY</option>
-                <option value="1">@text/channel.GridStandard.FRANCE</option>
-                <option value="2">@text/channel.GridStandard.AUSTRIA</option>
-            </options>
-        </state>
-    </channel-type>
-    <channel-type id="DeviceLampSwitch">
-        <item-type>Switch</item-type>
-        <label>@text/channel.DeviceLampSwitch.label</label>
-        <description>@text/channel.DeviceLampSwitch.description</description>
-        <state readOnly="true" />
-    </channel-type>
-    <channel-type id="DeviceFanMode">
-        <item-type>Switch</item-type>
-        <label>@text/channel.DeviceFanMode.label</label>
-        <description>@text/channel.DeviceFanMode.description</description>
-        <state readOnly="true" />
-    </channel-type>
-    <channel-type id="DeviceFanSpeed">
-        <item-type>Number</item-type>
-        <label>@text/channel.DeviceFanSpeed.label</label>
-        <description>@text/channel.DeviceFanSpeed.description</description>
+        <label>Speed_in_rpm.label</label>
         <state readOnly="true" pattern="%f min⁻1"/>
     </channel-type>
-    <channel-type id="SmartMode">
-        <item-type>Switch</item-type>
-        <label>@text/channel.SmartMode.label</label>
-        <description>@text/channel.SmartMode.description</description>
+
+    <channel-type id="Temperature">
+        <item-type>Number:Temperature</item-type>
+        <label>Temperature.label</label>
         <state readOnly="true" />
     </channel-type>
-    <channel-type id="RSSI">
+
+    <!--Inverter related channels -->
+    <channel-type id="Inverter_OffGrid_Mode">
         <item-type>Number</item-type>
-        <label>@text/channel.RSSI.label</label>
-        <description>@text/channel.RSSI.description</description>
-        <state readOnly="true" />
-    </channel-type>
-    <channel-type id="InverterMaxPowerLimitIn">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.InverterMaxPowerLimitIn.label</label>
-        <description>@text/channel.InverterMaxPowerLimitIn.description</description>
-    </channel-type>
-    <channel-type id="InverterMaxPowerLimitOut">
-        <item-type>Number:Power</item-type>
-        <label>@text/channel.InverterMaxPowerLimitOut.label</label>
-        <description>@text/channel.InverterMaxPowerLimitOut.description</description>
-    </channel-type>
-    <channel-type id="GridReverseFlowMode">
-        <item-type>Number</item-type>
-        <label>@text/channel.GridReverseFlowMode.label</label>
-        <description>@text/channel.GridReverseFlowMode.description</description>
+        <label>@text/channel.Inverter_OffGrid#Mode.label</label>
+        <description>@text/channel.Inverter_OffGrid#Mode.description</description>
         <state>
             <options>
-                <option value="0">@text/channel.GridReverseFlowMode.DISABLED</option>
-                <option value="1">@text/channel.GridReverseFlowMode.REVERSE_FLOW_ALLOWED</option>
-                <option value="2">@text/channel.GridReverseFlowMode.REVERSE_FLOW_FORBIDDEN</option>
+                <option value="0">@text/channel.Inverter_OffGrid#Mode.NORMAL</option>
+                <option value="1">@text/channel.Inverter_OffGrid#Mode.ECO</option>
+                <option value="2">@text/channel.Inverter_OffGrid#Mode.OFF</option>
             </options>
         </state>
     </channel-type>
 
+    <channel-type id="Inverter_Mains_GridStandard">
+        <item-type>Number</item-type>
+        <label>@text/channel.Inverter_Mains#GridStandard.label</label>
+        <description>@text/channel.Inverter_Mains#GridStandard.description</description>
+        <state>
+            <options>
+                <option value="0">@text/channel.Inverter_Mains#GridStandard.GERMANY</option>
+                <option value="1">@text/channel.Inverter_Mains#GridStandard.FRANCE</option>
+                <option value="2">@text/channel.Inverter_Mains#GridStandard.AUSTRIA</option>
+                <option value="3">@text/channel.Inverter_Mains#GridStandard.SWIZERLAND</option>
+                <option value="4">@text/channel.Inverter_Mains#GridStandard.BELGIUM</option>
+            </options>
+        </state>
+    </channel-type>
 
+    <channel-type id="Inverter_Mains_GridReverseFlowMode">
+        <item-type>Number</item-type>
+        <label>@text/channel.Inverter_Mains#GridReverseFlowMode.label</label>
+        <description>@text/channel.GridReverseFlowMode.description</description>
+        <state readOnly="true">
+            <options>
+                <option value="0">@text/channel.Inverter_Mains#GridReverseFlowMode.DISABLED</option>
+                <option value="1">@text/channel.Inverter_Mains#GridReverseFlowMode.REVERSE_FLOW_ALLOWED</option>
+                <option value="2">@text/channel.Inverter_Mains#GridReverseFlowMode.REVERSE_FLOW_FORBIDDEN</option>
+            </options>
+        </state>
+    </channel-type>
+
+    <channel-type id="BatteryPack_CalibrationTime">
+        <item-type>Number</item-type>
+        <label>@text/channel.BatteryPack#CalibrationTime.label</label>
+        <description>@text/channel.BatteryPack#CalibrationTime.description</description>
+        <state readOnly="true" pattern="%f min"/>
+    </channel-type>
+
+    <channel-type id="BatteryPack_PackState">
+        <item-type>Number</item-type>
+        <label>@text/channel.BatteryPack#packState.label</label>
+        <description>@text/channel.BatteryPack#packState.description</description>
+        <state readOnly="true">
+            <options>
+                <option value="0">@text/channel.BatteryPack#PackState.STANDBY</option>
+                <option value="1">@text/channel.BatteryPack#PackState.CHARGING</option>
+                <option value="2">@text/channel.BatteryPack#PackState.DISCHARGING</option>
+            </options>
+        </state>
+    </channel-type>
+
+    <channel-type id="BatteryPack_SocState">
+        <item-type>Number</item-type>
+        <label>@text/channel.BatteryPack#SocState.label</label>
+        <description>@text/channel.BatteryPack#SocState.description</description>
+        <state readOnly="true">
+            <options>
+                <option value="0">@text/channel.BatteryPack#SocState.NORMAL</option>
+                <option value="1">@text/channel.BatteryPack#SocState.CHARGE_LIMIT_REACHED</option>
+                <option value="2">@text/channel.BatteryPack#SocState.DISCHARGE_LIMIT_REACHED</option>
+            </options>
+        </state>
+    </channel-type>
+
+    <channel-type id="BatteryPack_DcState">
+        <item-type>Number</item-type>
+        <label>@text/channel.BatteryPack#DcState.label</label>
+        <description>@text/channel.BatteryPack#DcState.description</description>
+        <state readOnly="true">
+            <options>
+                <option value="0">@text/channel.BatteryPack#DcState.STOPPED</option>
+                <option value="1">@text/channel.BatteryPack#DcState.BATTERY_INPUT</option>
+                <option value="2">@text/channel.BatteryPack#DcState.BATTERY_OUTPUT</option>
+            </options>
+        </state>
+    </channel-type>
+
+    <channel-type id="BatteryPack_Bypass">
+        <item-type>Number</item-type>
+        <label>@text/channel.BatteryPack#Bypass.label</label>
+        <description>@text/channel.BatteryPack#Bypass.description</description>
+        <state readOnly="true">
+            <options>
+                <option value="0">@text/channel.BatteryPack#Bypass.NO</option>
+                <option value="1">@text/channel.BatteryPack#Bypass.YES</option>
+                <option value="2">@text/channel.BatteryPack#Bypass.VALUE_2</option>
+            </options>
+        </state>
+    </channel-type>
+
+    <channel-type id="Inverter_Mains_AcState">
+        <item-type>Number</item-type>
+        <label>@text/channel.Inverter_Mains#AcState.label</label>
+        <description>@text/channel.Inverter_Mains#AcState.description</description>
+        <state readOnly="true">
+            <options>
+                <option value="0">@text/channel.Inverter_Mains#AcState.STOPPED</option>
+                <option value="1">@text/channel.Inverter_Mains#AcState.GRID_CONNECTED</option>
+                <option value="2">@text/channel.Inverter_Mains#AcState.CHARGING</option>
+            </options>
+        </state>
+    </channel-type>
+
+    <channel-type id="Inverter_Mains_PhaseSwitch">
+        <item-type>Number</item-type>
+        <label>@text/channel.Inverter_Mains#PhaseSwitch.label</label>
+        <description>@text/channel.Inverter_Mains#PhaseSwitch.description</description>
+        <state readOnly="true" />
+    </channel-type>
+
+    <channel-type id="Inverter_Mains_GridState">
+        <item-type>Number</item-type>
+        <label>@text/channel.Inverter_Mains#GridState.label</label>
+        <description>@text/channel.Inverter_Mains#GridState.description</description>
+        <state readOnly="true">
+            <options>
+                <option value="0">@text/channel.Inverter_Mains#GridState.NO</option>
+                <option value="1">@text/channel.Inverter_Mains#GridState.YES</option>
+            </options>
+        </state>
+    </channel-type>
+
+    <channel-type id="Device_FaultLevel">
+        <item-type>Number</item-type>
+        <label>@text/channel.Device#FaultLevel.label</label>
+        <description>@text/channel.Device#FaultLevel.description</description>
+        <state readOnly="true" />
+    </channel-type>
+
+    <channel-type id="PV_State">
+        <item-type>Number</item-type>
+        <label>@text/channel.PV#State.label</label>
+        <description>@text/channel.PV#State.description</description>
+        <state readOnly="true">
+            <options>
+                <option value="0">@text/channel.PV#State.STOPPED</option>
+                <option value="1">@text/channel.PV#State.RUNNING</option>
+            </options>
+        </state>
+    </channel-type>
+
+    <channel-type id="Device_RSSI">
+        <item-type>Number</item-type>
+        <label>@text/channel.Device#RSSI.label</label>
+        <description>@text/channel.Device#RSSI.description</description>
+        <state readOnly="true" />
+    </channel-type>
+
+    <channel-type id="Device_IsError">
+        <item-type>Number</item-type>
+        <label>@text/channel.Device#IsError.label</label>
+        <description>@text/channel.Device#IsError.description</description>
+        <state readOnly="true" />
+    </channel-type>
+
+    <channel-group-type id="Inverter_Mains" >
+        <label>@text/channel-group.Inverter_Mains.label</label>
+        <channels>
+            <channel id="AcState" typeId="Inverter_Mains_AcState"/>
+            <channel id="GridState" typeId="Inverter_Mains_GridState"/>
+            <channel id="PhaseSwitch" typeId="Inverter_Mains_PhaseSwitch"/>
+            <channel id="GridStandard" typeId="Inverter_Mains_GridStandard" />
+            <channel id="Power" typeId="Power_in_W">
+                <label>@text/channel.Inverter_Mains#Power.label</label>
+                <description>@text/channel.Inverter_Mains#Power.description</description>
+            </channel>
+            <channel id="PowerSetpoint" typeId="Power_in_W">
+                <label>@text/channel.Inverter_Mains#PowerSetpoint.label</label>
+                <description>@text/channel.Inverter_Mains#PowerSetpoint.description</description>
+            </channel>
+            <channel id="MaxPowerLimitIn" typeId="Power_in_W">
+                <label>@text/channel.Inverter_Mains#MaxPowerLimitIn.label</label>
+                <description>@text/channel.Inverter_Mains#MaxPowerLimitIn.description</description>
+            </channel>
+            <channel id="MaxPowerLimitOut" typeId="Power_in_W">
+                <label>@text/channel.Inverter_Mains#MaxPowerLimitOut.label</label>
+                <description>@text/channel.Inverter_Mains#MaxPowerLimitOut.description</description>
+            </channel>
+            <channel id="GridReverseFlowMode" typeId="Inverter_Mains_GridReverseFlowMode"/>
+        </channels>
+    </channel-group-type>
+
+    <channel-group-type id="Inverter_OffGrid">
+        <label>@text/channel-group.Inverter_OffGrid.label</label>
+        <channels>
+            <channel id="Power" typeId="Power_in_W">
+                <label>@text/channel.Inverter_OffGrid#Power.label</label>
+                <description>@text/channel.Inverter_OffGrid#Power.label</description>
+            </channel>
+            <channel id="Mode" typeId="Inverter_OffGrid_Mode"/>
+        </channels>
+    </channel-group-type>
+
+    <channel-group-type id="PV_2_Panels">
+        <label>@text/channel-group.PV_2_Panels.label</label>
+        <channels>
+            <channel id="State" typeId="PV_State" />
+            <channel id="Power" typeId="Power_in_W" >
+                <label>@text/channel.PV#Power.label</label>
+                <description>@text/channel.PV#Power.description</description>
+            </channel>
+            <channel id="PowerPanel_1" typeId="Power_in_W">
+                <label>@text/channel.PV#PowerPanel_1.label</label>
+                <description>@text/channel.PV#PowerPanel_1.description</description>
+            </channel>
+            <channel id="PowerPanel_2" typeId="Power_in_W">
+                <label>@text/channel.PV#PowerPanel_2.label</label>
+                <description>@text/channel.PV#PowerPanel_2.description</description>
+            </channel>
+        </channels>
+    </channel-group-type>
+
+    <channel-group-type id="PV_4_Panels">
+        <label>@text/channel-group.PV_4_Panels.label</label>
+        <channels>
+            <channel id="State" typeId="PV_State" />
+            <channel id="Power" typeId="Power_in_W" >
+                <label>@text/channel.PV#Power.label</label>
+                <description>@text/channel.PV#Power.description</description>
+            </channel>
+            <channel id="PowerPanel_1" typeId="Power_in_W">
+                <label>@text/channel.PV#PowerPanel_1.label</label>
+                <description>@text/channel.PV#PowerPanel_1.description</description>
+            </channel>
+            <channel id="PowerPanel_2" typeId="Power_in_W">
+                <label>@text/channel.PV#PowerPanel_2.label</label>
+                <description>@text/channel.PV#PowerPanel_2.description</description>
+            </channel>
+            <channel id="PowerPanel_3" typeId="Power_in_W">
+                <label>@text/channel.PV#PowerPanel_3.label</label>
+                <description>@text/channel.PV#PowerPanel_3.description</description>
+            </channel>
+            <channel id="PowerPanel_4" typeId="Power_in_W">
+                <label>@text/channel.PV#PowerPanel_4.label</label>
+                <description>@text/channel.PV#PowerPanel_4.description</description>
+            </channel>
+        </channels>
+    </channel-group-type>
+
+    <channel-group-type id="BatteryPack">
+        <label>@text/channel-group.BatteryPack.label</label>
+        <channels>
+            <channel id="PackState" typeId="BatteryPack_PackState"/>
+            <channel id="Bypass" typeId="BatteryPack_Bypass"/>
+            <channel id="DcState" typeId="BatteryPack_DcState"/>
+            <channel id="SocState" typeId="BatteryPack_SocState"/>
+            <channel id="CalibrationTime" typeId="BatteryPack_CalibrationTime"/>
+            <channel id="Heating" typeId="On_Off">
+                <label>@text/channel.BatteryPack#Heating.label</label>
+                <description>@text/channel.BatteryPack#Heating.description</description>
+            </channel>
+            <channel id="Power" typeId="Power_in_W">
+                <label>@text/channel.BatteryPack#Power.label</label>
+                <description>@text/channel.BatteryPack#Power.description</description>
+            </channel>
+            <channel id="Capacity" typeId="Energy_in_kWh">
+                <label>@text/channel.BatteryPack#Capacity.label</label>
+                <description>@text/channel.BatteryPack#Capacity.description</description>
+            </channel>
+            <channel id="NumberOfBatteries" typeId="NumberOf">
+                <label>@text/channel.BatteryPack#NumberOfBatteries.label</label>
+                <description>@text/channel.BatteryPack#NumberOfBatteries.description</description>
+            </channel>
+            <channel id="StateOfCharge" typeId="Level_in_perCent" >
+                <label>@text/channel.BatteryPack#StateOfCharge.label</label>
+                <description>@text/channel.BatteryPack#StateOfCharge.description</description>
+            </channel>
+            <channel id="ChargeLevelMax" typeId="Level_in_perCent">
+                <label>@text/channel.BatteryPack#hargeLevelMax.label</label>
+                <description>@text/channel.BatteryPack#ChargeLevelMax.description</description>
+            </channel>
+            <channel id="DischargeLevelMin" typeId="Level_in_perCent">
+                <label>@text/channel.BatteryPack#DischargeLevelMin.label</label>
+                <description>@text/channel.BatteryPack#DischargeLevelMin.description</description>
+            </channel>
+            <channel id="RemainingDischargeTime" typeId="RemainingTime_in_min">
+                <label>@text/channel.BatteryPack#RemainingDischargeTime.label</label>
+                <description>@text/channel.BatteryPack#RemainingDischargeTime.description</description>
+            </channel>
+        </channels>
+    </channel-group-type>
 
 </thing:thing-descriptions>

@@ -22,10 +22,6 @@
         <bundle>mvn:de.ibapl.spsw/de.ibapl.spsw.api/${spsw.version}</bundle>
         <bundle>mvn:de.ibapl.spsw/de.ibapl.spsw.jnhwprovider/${spsw.version}</bundle>
     </feature>
-    <feature name="openhab-automation-solarpowerdistributionmanager" description="Solar power distribution manager for Open HAB" version="${project.version}">
-        <feature>openhab-runtime-base</feature>
-        <bundle>mvn:de.ibapl.openhab.automation/de.ibapl.openhab.automation.solarpowerdistributionmanager/${project.version}</bundle>
-    </feature>
     <feature name="openhab-binding-fhz4j" version="${openhab.fhz4j.version}" description="Fhz4J OH Binding">
         <feature>openhab-runtime-base</feature>
         <feature>de.ibapl.spsw.jnhwprovider</feature>
@@ -40,18 +36,20 @@
         <bundle>mvn:de.ibapl.onewire4j/de.ibapl.onewire4j/${onewire4j.version}</bundle>
         <bundle>mvn:de.ibapl.openhab.binding/de.ibapl.openhab.binding.onewire4j/${openhab.onewire4j.version}</bundle>
     </feature>
-        <!--feature name="openhab-binding-openv4j" version="${openhab.openv4j.version}" description="OpenV4J OH Binding"-->
-        <!--feature>openhab-runtime-base</feature-->
-        <!--bundle>mvn:de.ibapl.spsw/de.ibapl.spsw.api/${spsw.version}</bundle-->
-        <!--bundle>mvn:de.ibapl.openv4j/de.ibapl.openv4j.core/${openv4j.version}</bundle-->
-        <!--bundle>mvn:de.ibapl.openhab/de.ibapl.openhab.binding.openv4j/${openhab.openv4j.version}</bundle-->
+    <!--feature name="openhab-binding-openv4j" version="${openhab.openv4j.version}" description="OpenV4J OH Binding"-->
+    <!--feature>openhab-runtime-base</feature-->
+    <!--bundle>mvn:de.ibapl.spsw/de.ibapl.spsw.api/${spsw.version}</bundle-->
+    <!--bundle>mvn:de.ibapl.openv4j/de.ibapl.openv4j.core/${openv4j.version}</bundle-->
+    <!--bundle>mvn:de.ibapl.openhab/de.ibapl.openhab.binding.openv4j/${openhab.openv4j.version}</bundle-->
     <feature name="openhab-binding-zendure" version="${project.version}" description="Zendure OH Binding">
         <feature>openhab-runtime-base</feature>
         <!--feature>openhab-tp.gson</feature-->
         <!--bundle>mvn:com.google.code.gson/gson/${gson.version}</bundle-->
         <!--bundle>mvn:com.google.code.gson/gson/${gson.version}</bundle-->
         <feature dependency="true">openhab.tp-gson</feature>
+        <bundle>mvn:org.jmdns/jmdns/${jmdns.version}</bundle>
         <bundle>mvn:de.ibapl.openhab.binding/de.ibapl.openhab.binding.zendure/${project.version}</bundle>
     </feature>
-	<!-- aggregated features -->
+	
+<!-- aggregated features -->
 </features>

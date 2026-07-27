@@ -5,7 +5,7 @@
 
     <groupId>de.ibapl.openhab</groupId>
     <artifactId>ibapl-oh</artifactId>
-    <version>5.0.0.0-SNAPSHOT</version>
+    <version>5.1.0.0-SNAPSHOT</version>
 
     <name>OH IbAPl</name>
     <packaging>pom</packaging>
@@ -46,6 +46,7 @@
         <sourceEncoding>UTF-8</sourceEncoding>
         <karaf.version>4.3.7</karaf.version>
 
+        <jmdns.version>3.6.2</jmdns.version>
         <jnhw.version>3.0.0</jnhw.version>
         <spsw.version>3.2.0-SNAPSHOT</spsw.version>
 
@@ -56,7 +57,7 @@
         <openhab.fhz4j.version>${project.version}</openhab.fhz4j.version>
         <openhab.onewire4j.version>${project.version}</openhab.onewire4j.version>
         <openhab.openv4j.version>${project.version}</openhab.openv4j.version>
-        <openhab.version>5.0.0</openhab.version>
+        <openhab.version>5.1.0</openhab.version>
         <osgi.version>8.0.0</osgi.version>
         <!-- something is using this -->
         <!--gson.version>[2.11.0,3.0.0)</gson.version-->
@@ -68,7 +69,6 @@
         <module>de.ibapl.openhab.binding.fhz4j</module>
         <module>de.ibapl.openhab.binding.onewire4j</module>
         <module>de.ibapl.openhab.binding.zendure</module>
-        <module>de.ibapl.openhab.automation.solarpowerdistributionmanager</module>
         <module>oh-ibapl-kar</module>
     </modules>
 
@@ -106,7 +106,7 @@
         </repository-->
     </repositories>
 
-    <distributionManagement>
+    <!--distributionManagement>
         <snapshotRepository>
             <id>sonatype-nexus-snapshots</id>
             <name>Sonatype Nexus Snapshots</name>
@@ -117,7 +117,7 @@
             <name>Nexus Release Repository</name>
             <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
         </repository>
-    </distributionManagement>
+    </distributionManagement-->
 
 
     <build>
@@ -265,6 +265,15 @@
                         <publishingServerId>central</publishingServerId>
                     </configuration>
                 </plugin-->
+                <plugin>
+                    <groupId>org.sonatype.central</groupId>
+                    <artifactId>central-publishing-maven-plugin</artifactId>
+                    <version>0.9.0</version>
+                    <extensions>true</extensions>
+                    <configuration>
+                        <publishingServerId>central</publishingServerId>
+                    </configuration>
+                </plugin>
             </plugins>
         </pluginManagement>
 
@@ -293,10 +302,10 @@
                 <groupId>com.mycila</groupId>
                 <artifactId>license-maven-plugin</artifactId>
             </plugin>
-            <!--plugin>
+            <plugin>
                 <groupId>org.sonatype.central</groupId>
                 <artifactId>central-publishing-maven-plugin</artifactId>
-            </plugin-->
+            </plugin>
         </plugins>
     </build>
 
@@ -333,6 +342,12 @@
                 <version>${openv4j.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>org.osgi.service.component</artifactId>
+                <version>1.5.1</version>
+                <scope>provided</scope>
+            </dependency>
             <dependency>
                 <groupId>org.osgi</groupId>
                 <artifactId>org.osgi.service.component.annotations</artifactId>
@@ -375,11 +390,26 @@
                 <scope>provided</scope>
             </dependency-->
             <!-- compile OH bom end -->
-            
+            <dependency>
+                <groupId>org.osgi</groupId>
+                <artifactId>org.osgi.service.cm</artifactId>
+                <version>1.6.1</version>
+                <scope>provided</scope>
+            </dependency>
             <dependency>
                 <groupId>org.eclipse.jdt</groupId>
                 <artifactId>org.eclipse.jdt.annotation</artifactId>
                 <version>2.3.0</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.jetty</groupId>
+                <artifactId>jetty-client</artifactId>
+                <version>12.1.4</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jmdns</groupId>
+                <artifactId>jmdns</artifactId>
+                <version>${jmdns.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.google.code.gson</groupId>
@@ -396,13 +426,19 @@
             </dependency>
             <dependency>
                 <groupId>org.openhab.core.bundles</groupId>
+                <artifactId>org.openhab.core.config.discovery</artifactId>
+                <version>${openhab.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.openhab.core.bundles</groupId>
                 <artifactId>org.openhab.core.thing</artifactId>
                 <version>${openhab.version}</version>
                 <scope>provided</scope>
             </dependency>
             <dependency>
                 <groupId>org.openhab.core.bundles</groupId>
-                <artifactId>org.openhab.core.config.discovery</artifactId>
+                <artifactId>org.openhab.core.config.discovery.mdns</artifactId>
                 <version>${openhab.version}</version>
                 <scope>provided</scope>
             </dependency>
