@@ -379,7 +379,14 @@ public class SpswBridgeHandler extends BaseBridgeHandler {
                 LOGGER.log(Level.INFO, "Can't use spsw factory: " + spsf, e);
             }
         }
-        throw new RuntimeException("No useable spsw factory found");
+        StringBuilder sb = new StringBuilder();
+        for (SerialPortSocketFactory spsf : serialPortSocketFactories) {
+            if (!sb.isEmpty()) {
+                sb.append(", ");
+            }
+            sb.append(spsf.toString());
+        }
+        throw new RuntimeException("No useable spsw factory found [" + sb.toString() + "]");
     }
 
     @Override
